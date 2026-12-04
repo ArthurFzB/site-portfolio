@@ -104,9 +104,6 @@ a:focus-visible { outline: 2px solid var(--accent-red-hover); outline-offset: 4p
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-left, .hero-right { min-width: 0; max-width: 100%; }
   .stats-list { flex-wrap: wrap; row-gap: 1rem; }
-  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .projects-grid .project-card { grid-column: auto; }
-  .projects-grid .project-card:last-child { grid-column: 1 / -1; }
   .three-col-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
