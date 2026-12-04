@@ -6,16 +6,6 @@
   const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const raiz = document.documentElement;
 
-  /* desenhos decorativos atrás dos três projetos */
-  const desenhos = [
-    '<g class="roda"><circle cx="85" cy="150" r="52"/><path d="M33 150h104M85 98v104M48 113l74 74M122 113l-74 74"/></g><g class="roda"><circle cx="315" cy="150" r="52"/><path d="M263 150h104M315 98v104M278 113l74 74M352 113l-74 74"/></g><path d="M85 150l70-75h105l55 75M155 75l40 75H85M195 150l65-75-14-30h30M140 55h34l-19 20"/>',
-    Array.from({ length: 9 }, (_, i) => `<ellipse class="veio" cx="285" cy="95" rx="${22 + i * 31}" ry="${13 + i * 19}" transform="rotate(${-14 + i * 2} 285 95)"/>`).join(''),
-    '<g class="listra"><path d="M20 260L190-20M44 260L214-20"/></g><g class="listra"><path d="M150 260L320-20M158 260L328-20M166 260L336-20"/></g><g class="listra"><path d="M270 260L440-20M312 260L482-20"/></g>'
-  ];
-  $$('.project-mockup').forEach((m, i) => {
-    m.insertAdjacentHTML('afterbegin', `<svg class="desenho" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${desenhos[i % 3]}</svg>`);
-  });
-
   /* barra de progresso no topo */
   const topo = $('.navbar');
   const fio = document.createElement('span');
