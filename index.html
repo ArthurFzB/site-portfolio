@@ -1,387 +1,224 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" class="splashing">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arthur Ferraz | Desenvolvedor Web & Criador Digital</title>
-  <meta name="description"
-    content="Portfólio interativo com animação fluida por scroll e design de alto impacto visual.">
-
-  <!-- Google Fonts: Bebas Neue, Alex Brush, Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="melhorias.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Ferraz | Desenvolvedor Web & Criador Digital</title>
+<meta name="description" content="Portfólio de Arthur Ferraz, desenvolvedor web e designer UI/UX em Recife. Sites e landing pages para negócios.">
+<meta name="theme-color" content="#0c0a0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c0a0b'/><circle cx='16' cy='16' r='7' fill='%23ff2e43'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="forge.css">
+<script>
+  // pedido do dono: a abertura toca para todos; quem quiser parar usa o botão no canto
+  history.scrollRestoration = 'manual';
+  // ao atualizar, abre sempre no início, mesmo que o endereço tenha ficado em #habilidades
+  if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') history.replaceState(null, '', location.pathname + location.search);
+  addEventListener('pagehide', () => scrollTo({ top: 0, behavior: 'instant' }));
+  if (localStorage.getItem('movimento') === 'nao') document.documentElement.className = 'calm';
+</script>
 </head>
-
 <body>
 
-  <!-- Background Fixed Canvas Container -->
-  <div class="canvas-container">
-    <canvas id="hero-canvas"></canvas>
-    <div class="canvas-gradient-overlay"></div>
+<div id="splash" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <div class="splash-heat"></div>
+  <canvas id="sparks"></canvas>
+  <div class="splash-stack">
+    <div class="splash-word logo"></div>
+    <div class="splash-line"></div>
+    <p class="splash-sub mono">DESENVOLVEDOR WEB</p>
+  </div>
+</div>
+
+<canvas id="light" aria-hidden="true"></canvas>
+<button class="motion-toggle" type="button">Parar animações</button>
+
+<header class="nav">
+  <a class="logo nav-logo" href="#topo">Arthur Ferraz<span>.</span></a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#projetos">Projetos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#processo">Processo</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="nav-icons">
+    <a href="https://github.com/ArthurFzB" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+    </a>
+    <a href="mailto:arthur_ferraz_b@hotmail.com" aria-label="E-mail">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+    </a>
+    <a href="https://wa.me/5581999121882" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.8c0 3.4 2.8 6.2 6.2 6.2l.8-1.5-2.2-1-1 1c-1.2-.5-2.2-1.5-2.7-2.7l1-1-1-2.2z"/></svg>
+    </a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow mono rise">Disponível para freelance</p>
+    <h1>
+      <span class="mask"><span>Transformando ideias</span></span>
+      <span class="mask"><span>em experiências</span></span>
+      <span class="mask accent"><span>digitais poderosas.</span></span>
+    </h1>
+    <p class="lead rise">Olá, eu sou <strong>Arthur Ferraz</strong>, desenvolvedor web e designer UI/UX. Criador de experiências web elegantes e focadas no usuário que combinam criatividade com estratégia.</p>
+    <div class="actions rise">
+      <a class="btn primary" href="#projetos">Ver projetos <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="https://wa.me/5581999121882?text=Ol%C3%A1%2C%20Arthur!%20Quero%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Falar comigo</a>
+    </div>
+    <ul class="trust rise">
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>40+ projetos concluídos</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>20+ clientes satisfeitos</li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Recife, PE</li>
+    </ul>
   </div>
 
-  <!-- Header / Navigation -->
-  <header class="navbar">
-    <div class="nav-left">
-      <span class="role-title">DESENVOLVEDOR WEB</span>
-      <span class="role-divider">/</span>
-      <span class="role-subtitle">CRIADOR DIGITAL</span>
-    </div>
-    <div class="nav-right">
-      <span class="status-badge"><span class="pulse-dot"></span> DISPONÍVEL PARA FREELANCE ✦</span>
-    </div>
-  </header>
-
-  <!-- Main Scroll Content -->
-  <main class="content">
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-
-      <!-- Hero Overlay Content Grid -->
-      <div class="hero-grid">
-
-        <!-- Left Column: Intro -->
-        <div class="hero-left">
-          <span class="script-greeting">Olá, eu sou</span>
-          <h2 class="hero-name">ARTHUR<br>FERRAZ</h2>
-          <h3 class="hero-subtitle">DESENVOLVEDOR WEB & DESIGNER UI/UX</h3>
-          <p class="hero-bio">
-            Criador de experiências web elegantes e focadas no usuário que combinam criatividade com estratégia.
-            Apaixonado por design limpo, interações fluidas e detalhes que fazem a diferença.
-          </p>
-        </div>
-
-        <!-- Right Column: Stats & Tagline -->
-        <div class="hero-right">
-          <div class="hero-tagline">
-            <span class="star-icon">✦</span>
-            <p>Transformando ideias em experiências digitais poderosas.</p>
-          </div>
-
-          <div class="stats-list">
-            <div class="stat-item">
-              <span class="stat-number">1</span>
-              <span class="stat-label">ANO DE<br>EXPERIÊNCIA</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">40+</span>
-              <span class="stat-label">PROJETOS<br>CONCLUÍDOS</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">20+</span>
-              <span class="stat-label">CLIENTES<br>SATISFEITOS</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Selected Projects Section -->
-    <section id="projects" class="section projects-section">
-      <div class="section-header">
-        <h2 class="section-title">PROJETOS SELECIONADOS</h2>
-        <a href="https://github.com/ArthurFzB" class="section-link" target="_blank" rel="noopener">VER MEU GITHUB ⟶</a>
-      </div>
-
-      <div class="projects-grid">
-
-        <a class="project-card" href="https://cabra-arretado-club.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/cabra-arretado.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site da Cabra Arretado Barbearia">
-          </div>
-          <div class="project-info">
-            <span class="project-num">01</span>
-            <div class="project-details">
-              <h3>CABRA ARRETADO</h3>
-              <p>SITE DE BARBEARIA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://alana-acucena.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/alana-acucena.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site da maquiadora Alana Açucena">
-          </div>
-          <div class="project-info">
-            <span class="project-num">02</span>
-            <div class="project-details">
-              <h3>ALANA AÇUCENA</h3>
-              <p>SITE DE MAQUIADORA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://burguer-system.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/brasa-burger.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site da Brasa Burger Co.">
-          </div>
-          <div class="project-info">
-            <span class="project-num">03</span>
-            <div class="project-details">
-              <h3>BRASA BURGER</h3>
-              <p>SITE DE HAMBURGUERIA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://salve-no-digital.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/salve-no-digital.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial da página Salve Seu Negócio com o Digital">
-          </div>
-          <div class="project-info">
-            <span class="project-num">04</span>
-            <div class="project-details">
-              <h3>SALVE SEU NEGÓCIO</h3>
-              <p>PÁGINA DE VENDAS · DESAFIO</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://onix-atelier.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/onix-atelier.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração do Ônix Atelier, salão de beleza">
-          </div>
-          <div class="project-info">
-            <span class="project-num">05</span>
-            <div class="project-details">
-              <h3>ÔNIX ATELIER</h3>
-              <p>LANDING PAGE DE SALÃO DE BELEZA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://clinica-salvia.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/clinica-salvia.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração da Clínica Sálvia, dermatologia e estética">
-          </div>
-          <div class="project-info">
-            <span class="project-num">06</span>
-            <div class="project-details">
-              <h3>CLÍNICA SÁLVIA</h3>
-              <p>LANDING PAGE DE CLÍNICA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://casa-ambar-peach.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/casa-ambar.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração do restaurante Casa Âmbar">
-          </div>
-          <div class="project-info">
-            <span class="project-num">07</span>
-            <div class="project-details">
-              <h3>CASA ÂMBAR</h3>
-              <p>LANDING PAGE DE RESTAURANTE</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://fornalha-burger-two.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/fornalha-burger.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração da hamburgueria Fornalha Burger">
-          </div>
-          <div class="project-info">
-            <span class="project-num">08</span>
-            <div class="project-details">
-              <h3>FORNALHA BURGER</h3>
-              <p>LANDING PAGE DE HAMBURGUERIA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://vigor-lab.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/vigor-lab.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração da academia Vigor Lab">
-          </div>
-          <div class="project-info">
-            <span class="project-num">09</span>
-            <div class="project-details">
-              <h3>VIGOR LAB</h3>
-              <p>LANDING PAGE DE ACADEMIA</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-        <a class="project-card" href="https://asfalto-streetwear.vercel.app" target="_blank" rel="noopener">
-          <div class="project-image-wrapper">
-            <img class="project-shot" src="public/projects/asfalto.webp" width="960" height="600" loading="lazy" decoding="async" alt="Tela inicial do site de demonstração da loja de streetwear Asfalto">
-          </div>
-          <div class="project-info">
-            <span class="project-num">10</span>
-            <div class="project-details">
-              <h3>ASFALTO</h3>
-              <p>LANDING PAGE DE STREETWEAR</p>
-            </div>
-            <span class="arrow" aria-hidden="true">⟶</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- Experience, Process & Quote 3-Column Section -->
-    <section class="section info-grid-section">
-      <div class="three-col-grid">
-
-        <!-- Col 1: Education & Skills -->
-        <div class="col-box">
-          <h3 class="col-title">EDUCAÇÃO & HABILIDADES</h3>
-
-          <div class="sub-block">
-            <h4 class="sub-title">CERTIFICADO</h4>
-            <div class="edu-item">
-              <div class="edu-header">
-                <h5>Google</h5>
-              </div>
-            </div>
-          </div>
-
-          <div class="sub-block">
-            <h4 class="sub-title">HABILIDADES</h4>
-            <div class="skills-tags">
-              <span class="skill-tag">DESIGN WEB</span>
-              <span class="skill-tag">DESIGN UI/UX</span>
-              <span class="skill-tag">FIGMA</span>
-              <span class="skill-tag">FRAMER</span>
-              <span class="skill-tag">ADOBE XD</span>
-              <span class="skill-tag">PHOTOSHOP</span>
-              <span class="skill-tag">WEBFLOW</span>
-              <span class="skill-tag">HTML / CSS</span>
-              <span class="skill-tag">JAVASCRIPT</span>
-              <span class="skill-tag">ANIMAÇÃO GSAP</span>
-              <span class="skill-tag">SEO BÁSICO</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 2: Work Process -->
-        <div class="col-box">
-          <h3 class="col-title">PROCESSO DE TRABALHO</h3>
-          <ul class="process-list">
-            <li class="process-item">
-              <span class="process-num">01</span>
-              <div class="process-content">
-                <h4>DESCOBERTA</h4>
-                <p>Entendendo objetivos, público-alvo e requisitos do projeto.</p>
-              </div>
-            </li>
-            <li class="process-item">
-              <span class="process-num">02</span>
-              <div class="process-content">
-                <h4>IDEIA</h4>
-                <p>Planejamento, wireframing e criação do conceito ideal.</p>
-              </div>
-            </li>
-            <li class="process-item">
-              <span class="process-num">03</span>
-              <div class="process-content">
-                <h4>DESIGN</h4>
-                <p>Desenvolvimento visual com foco na experiência do usuário.</p>
-              </div>
-            </li>
-            <li class="process-item">
-              <span class="process-num">04</span>
-              <div class="process-content">
-                <h4>DESENVOLVIMENTO</h4>
-                <p>Construção de sites rápidos, responsivos e otimizados.</p>
-              </div>
-            </li>
-            <li class="process-item">
-              <span class="process-num">05</span>
-              <div class="process-content">
-                <h4>ENTREGA</h4>
-                <p>Testes, otimização e lançamento com perfeição.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Highlight Quote Card -->
-        <div class="col-box quote-card">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">
-            Um bom design não é apenas como ele se parece, mas como ele funciona.
-          </p>
-          <div class="quote-author">
-            <span class="signature">Arthur Ferraz</span>
-          </div>
-          <div class="quote-footer">
-            <p>VAMOS CRIAR ALGO INCRÍVEL JUNTOS.</p>
-            <span class="star-icon">✦</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-      <div class="contact-grid">
-
-        <div class="contact-left">
-          <h2 class="contact-title">VAMOS TRABALHAR<br>JUNTOS <span class="star-red">✦</span></h2>
-          <p class="contact-desc">
-            Atualmente disponível para novos projetos e colaborações. Vamos criar algo incrível que gere resultados
-            reais.
-          </p>
-          <a class="contact-badge" href="https://wa.me/5581999121882" target="_blank" rel="noopener">
-            <span class="arrow-circle">⟶</span> DISPONÍVEL PARA FREELANCE
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="rodape">
-    <div class="rodape-colunas">
-      <div>
-        <p class="rodape-nome">ARTHUR FERRAZ</p>
-        <p>Desenvolvedor Web &amp; Designer UI/UX</p>
-      </div>
-      <div>
-        <h3>Entrar em contato</h3>
-        <a href="https://wa.me/5581999121882" target="_blank" rel="noopener">+55 (81) 99912-1882</a>
-        <a href="mailto:arthur_ferraz_b@hotmail.com">arthur_ferraz_b@hotmail.com</a>
-      </div>
-      <div>
-        <h3>Atendimento</h3>
-        <a href="https://wa.me/5581999121882?text=Ol%C3%A1%2C%20Arthur!%20Quero%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar um atendimento ⟶</a>
-        <a href="https://wa.me/5581999121882?text=Ol%C3%A1%2C%20Arthur!%20Quero%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Falar comigo ⟶</a>
-      </div>
-      <div>
-        <h3>Endereço</h3>
-        <p>Recife, Pernambuco</p>
+  <div class="bench-wrap">
+    <div class="picker-row bench-in">
+      <span class="mono picker-label">O que é o seu negócio?</span>
+      <div class="picker" role="group" aria-label="Filtrar por tipo de negócio">
+        <span class="pill" aria-hidden="true"></span>
+        <button data-cat="todos" aria-pressed="true">Todos</button>
+        <button data-cat="beleza" aria-pressed="false">Beleza</button>
+        <button data-cat="comida" aria-pressed="false">Comida</button>
+        <button data-cat="saude" aria-pressed="false">Saúde</button>
+        <button data-cat="loja" aria-pressed="false">Vendas</button>
       </div>
     </div>
-    <p class="rodape-credito">Desenvolvido por Arthur Ferraz</p>
-  </footer>
+    <div class="board bench-in">
+      <div class="ruler ruler-x mono" aria-hidden="true"></div>
+      <div class="ruler ruler-y mono" aria-hidden="true"></div>
+      <div class="mat">
+        <div class="items"></div>
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="sweep" aria-hidden="true"></div>
+      </div>
+      <p class="hint mono">Toque nos sites que você gostou</p>
+    </div>
+    <div class="dock bench-in">
+      <div>
+        <span class="mono dock-title">Sua seleção</span>
+        <p><strong class="count">0</strong> <span class="count-label">sites</span></p>
+      </div>
+      <p class="picks" aria-live="polite">Marque um estilo para pedir o seu.</p>
+      <a class="btn primary dock-btn" target="_blank" rel="noopener" href="https://wa.me/5581999121882">Chamar no WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
 
-  <a class="zap" href="https://wa.me/5581999121882" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.42"/></svg>
-  </a>
+<section class="about sec" id="sobre">
+  <div class="about-text">
+    <div class="block">
+      <h2 class="split">Arthur Ferraz</h2>
+      <p class="role">Desenvolvedor Web & Designer UI/UX</p>
+      <p>Criador de experiências web elegantes e focadas no usuário que combinam criatividade com estratégia.</p>
+    </div>
+    <div class="block">
+      <h3>Detalhe faz diferença</h3>
+      <p>Apaixonado por design limpo, interações fluidas e detalhes que fazem a diferença.</p>
+    </div>
+    <div class="block">
+      <h3>Na prática</h3>
+      <dl class="stats">
+        <div><dt data-count="1">1</dt><dd>ano de experiência</dd></div>
+        <div><dt data-count="40" data-suffix="+">40+</dt><dd>projetos concluídos</dd></div>
+        <div><dt data-count="20" data-suffix="+">20+</dt><dd>clientes satisfeitos</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="about-photo">
+    <figure class="frame">
+      <canvas id="face" role="img" aria-label="Retrato de Arthur Ferraz que se move com a rolagem"></canvas>
+    </figure>
+  </div>
+</section>
 
-  <script src="script.js"></script>
-  <script src="melhorias.js"></script>
+<section class="projects sec" id="projetos">
+  <div class="sec-head">
+    <h2 class="split">Projetos selecionados</h2>
+    <a class="link" href="https://github.com/ArthurFzB" target="_blank" rel="noopener">Ver meu GitHub</a>
+  </div>
+  <div class="fan" role="region" aria-roledescription="carrossel" aria-label="Meus projetos">
+    <div class="fan-stage"></div>
+    <div class="fan-info" aria-live="polite">
+      <h3></h3><p></p>
+      <a class="btn primary" target="_blank" rel="noopener">Ver site <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <div class="fan-nav">
+      <button class="fan-arrow" type="button" data-dir="-1" aria-label="Projeto anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="fan-dots"></div>
+      <button class="fan-arrow" type="button" data-dir="1" aria-label="Próximo projeto"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="skills sec" id="habilidades">
+  <div class="sec-head"><h2 class="split">Educação & habilidades</h2></div>
+  <div class="skills-grid">
+    <div class="panel cert"><span>Certificado</span><strong>Google</strong></div>
+    <ul class="panel skill-list"></ul>
+  </div>
+</section>
+
+<section class="process sec" id="processo">
+  <div class="sec-head"><h2 class="split">Processo de trabalho</h2></div>
+  <div class="line-wrap">
+    <div class="heat-line" aria-hidden="true"><i></i></div>
+    <ol>
+      <li><span class="mono">01</span><h3>Descoberta</h3><p>Entendendo objetivos, público-alvo e requisitos do projeto.</p></li>
+      <li><span class="mono">02</span><h3>Ideia</h3><p>Planejamento, wireframing e criação do conceito ideal.</p></li>
+      <li><span class="mono">03</span><h3>Design</h3><p>Desenvolvimento visual com foco na experiência do usuário.</p></li>
+      <li><span class="mono">04</span><h3>Desenvolvimento</h3><p>Construção de sites rápidos, responsivos e otimizados.</p></li>
+      <li><span class="mono">05</span><h3>Entrega</h3><p>Testes, otimização e lançamento com perfeição.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote sec">
+  <blockquote class="words">Um bom design não é apenas como ele se parece, mas como ele funciona.</blockquote>
+  <p class="by">Arthur Ferraz</p>
+</section>
+
+</main>
+
+<div class="curtain" id="contato">
+<footer class="end">
+  <div class="end-grid" aria-hidden="true"></div>
+  <div class="giant" aria-hidden="true">ARTHUR</div>
+  <div class="band" aria-hidden="true"><div class="band-run"><div><span>Disponível para freelance</span><b>✦</b><span>Design Web</span><b>✦</b><span>Design UI/UX</span><b>✦</b><span>Desenvolvimento</span><b>✦</b><span>Animação GSAP</span><b>✦</b><span>Recife, PE</span><b>✦</b></div><div><span>Disponível para freelance</span><b>✦</b><span>Design Web</span><b>✦</b><span>Design UI/UX</span><b>✦</b><span>Desenvolvimento</span><b>✦</b><span>Animação GSAP</span><b>✦</b><span>Recife, PE</span><b>✦</b></div></div></div>
+  <div class="end-center">
+    <h2 class="forge-title">Vamos trabalhar juntos</h2>
+    <p class="lead">Atualmente disponível para novos projetos e colaborações. Vamos criar algo incrível que gere resultados reais.</p>
+    <div class="end-main">
+      <a class="fbtn big hot" href="https://wa.me/5581999121882?text=Ol%C3%A1%2C%20Arthur!%20Quero%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar um atendimento <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="fbtn big" href="https://wa.me/5581999121882?text=Ol%C3%A1%2C%20Arthur!%20Quero%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener">Falar comigo</a>
+    </div>
+    <div class="end-links">
+      <a class="fbtn" href="tel:+5581999121882">+55 (81) 99912-1882</a>
+      <a class="fbtn" href="mailto:arthur_ferraz_b@hotmail.com">arthur_ferraz_b@hotmail.com</a>
+      <a class="fbtn" href="https://github.com/ArthurFzB" target="_blank" rel="noopener">GitHub</a>
+      <a class="fbtn" href="privacidade.html">Privacidade</a>
+    </div>
+  </div>
+  <div class="end-bar">
+    <p>Recife, Pernambuco</p>
+    <p class="fbtn made">Desenvolvido por <strong>Arthur Ferraz</strong></p>
+    <button class="fbtn to-top" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+  </div>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="forge.js"></script>
 </body>
-
 </html>
